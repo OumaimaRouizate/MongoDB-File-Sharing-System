@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1344" height="768" viewBox="0 0 1344 768" role="img" aria-labelledby="title desc">
+  <title id="title">Diagramme de classe — collections MongoDB et GridFS</title>
+  <desc id="desc">Diagramme présentant les collections users, fs.files, fs.chunks et shares ainsi que leurs relations.</desc>
+  <defs>
+    <style>
+      text { font-family: Arial, Helvetica, sans-serif; fill: #171717; }
+      .title { font-size: 28px; font-weight: 700; }
+      .subtitle { font-size: 21px; fill: #555; }
+      .box { fill: #fff; stroke: #c9c7bc; stroke-width: 2.2; }
+      .files { fill: #e7f0fb; stroke: #2b79df; stroke-width: 3.5; }
+      .header { font-size: 22px; font-weight: 700; }
+      .field { font-size: 21px; }
+      .separator { stroke: #d7d7d3; stroke-width: 1.2; }
+      .relation { stroke: #c9c7bc; stroke-width: 2; fill: none; }
+      .mult { font-size: 20px; fill: #555; }
+    </style>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="5" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#c9c7bc"/>
+    </marker>
+  </defs>
+
+  <text class="title" x="42" y="42">Quatre collections : GridFS découpe chaque fichier en chunks</text>
+  <text class="subtitle" x="424" y="78">ownerId et sharedWith référencent des utilisateurs</text>
+
+  <!-- Relations behind the collection boxes -->
+  <path class="relation" d="M219 141 V92 H1125 V141"/>
+  <path class="relation" d="M397 294 H494"/>
+  <path class="relation" d="M849 294 H947"/>
+  <path class="relation" d="M672 446 V537" marker-end="url(#arrow)"/>
+  <path d="M672 447 l14 13 -14 14 -14 -14 z" fill="#111"/>
+
+  <!-- users -->
+  <rect class="box" x="42" y="141" width="355" height="305" rx="14"/>
+  <text class="header" x="71" y="180">users</text>
+  <line class="separator" x1="43" y1="198" x2="396" y2="198"/>
+  <text class="field" x="71" y="234">_id : ObjectId</text>
+  <text class="field" x="71" y="264">nom : String</text>
+  <text class="field" x="71" y="294">email : String (unique)</text>
+  <text class="field" x="71" y="324">motDePasse : hash bcrypt</text>
+  <text class="field" x="71" y="354">role : admin | user</text>
+  <text class="field" x="71" y="384">createdAt : Date</text>
+
+  <!-- fs.files -->
+  <rect class="box files" x="494" y="141" width="355" height="305" rx="14"/>
+  <text class="header" x="524" y="180">fs.files (GridFS)</text>
+  <line class="separator" x1="495" y1="198" x2="848" y2="198"/>
+  <text class="field" x="524" y="234">_id : ObjectId</text>
+  <text class="field" x="524" y="264">filename : String</text>
+  <text class="field" x="524" y="294">length : Number (octets)</text>
+  <text class="field" x="524" y="324">chunkSize : Number</text>
+  <text class="field" x="524" y="354">uploadDate : Date</text>
+  <text class="field" x="524" y="384">metadata.ownerId : ref users</text>
+  <text class="field" x="524" y="414">metadata.contentType : String</text>
+  <text class="field" x="524" y="434">metadata.expiresAt : Date</text>
+
+  <!-- shares -->
+  <rect class="box" x="947" y="141" width="355" height="305" rx="14"/>
+  <text class="header" x="976" y="180">shares</text>
+  <line class="separator" x1="948" y1="198" x2="1301" y2="198"/>
+  <text class="field" x="976" y="234">_id : ObjectId</text>
+  <text class="field" x="976" y="264">fileId : ref fs.files</text>
+  <text class="field" x="976" y="294">ownerId : ref users</text>
+  <text class="field" x="976" y="324">sharedWith : [ref users]</text>
+  <text class="field" x="976" y="354">token : String (unique)</text>
+  <text class="field" x="976" y="384">permissions : read</text>
+  <text class="field" x="976" y="414">expiresAt : Date (TTL)</text>
+  <text class="field" x="976" y="434">createdAt : Date</text>
+
+  <!-- fs.chunks -->
+  <rect class="box" x="494" y="537" width="355" height="192" rx="14"/>
+  <text class="header" x="524" y="576">fs.chunks (GridFS)</text>
+  <line class="separator" x1="495" y1="594" x2="848" y2="594"/>
+  <text class="field" x="524" y="630">_id : ObjectId</text>
+  <text class="field" x="524" y="660">files_id : ref fs.files</text>
+  <text class="field" x="524" y="690">n : Number (ordre, dès 0)</text>
+  <text class="field" x="524" y="720">data : Binary</text>
+
+  <!-- Cardinalities -->
+  <text class="mult" x="408" y="280">1</text>
+  <text class="mult" x="449" y="280">0..*</text>
+  <text class="mult" x="860" y="280">1</text>
+  <text class="mult" x="902" y="280">0..*</text>
+  <text class="mult" x="698" y="470">1</text>
+  <text class="mult" x="686" y="527">1..*</text>
+</svg>
